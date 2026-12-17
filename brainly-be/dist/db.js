@@ -1,6 +1,12 @@
 // import mongoose from 'mongoose';
 import mongoose, { model, Schema } from 'mongoose';
-mongoose.connect('mongodb+srv://himanshujangra70152_db_user:c3IcRcnr3I0nvF3f@cluster0.xdymgoi.mongodb.net/brainly');
+import dotenv from "dotenv";
+dotenv.config();
+const MONGO_URI = process.env.MONGO_URI;
+if (!MONGO_URI) {
+    throw new Error("MONGO_URI is not defined");
+}
+mongoose.connect(MONGO_URI);
 const UserSchema = new Schema({
     username: {
         type: String,
