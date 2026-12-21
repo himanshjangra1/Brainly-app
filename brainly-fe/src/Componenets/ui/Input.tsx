@@ -1,7 +1,11 @@
+import type { ReactElement } from "react";
+
 // Defining the InputProps interface to specify the types for the props
 interface InputProps { 
+    type: string;
     placeholder: string; // Placeholder text for the input field
-    reference?: any // Optional reference to the input field for accessing its value or methods
+    reference?: React.Ref<HTMLInputElement>; // Optional reference to the input field for accessing its value or methods
+    className?: ReactElement;
 }
 
 // Input component definition
