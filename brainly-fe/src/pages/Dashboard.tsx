@@ -5,9 +5,13 @@ import { Card } from '../Componenets/ui/Card'
 import { CreateContentModel } from '../Componenets/ui/CreateContentModel'
 import { useState } from 'react'
 import { Sidebar } from '../Componenets/ui/Sidebar'
+import { useContent } from "../Componenets/hooks/useContent"
+import { json } from "stream/consumers"
+// import { title } from "process"
 
 export function Dashboard() {
   const [modelOpen, setModelOpen] = useState(false);
+  const contents = useContent();
 
   return (
     <>
@@ -31,8 +35,12 @@ export function Dashboard() {
 
       {/* Card Componenets */}
       <div className='flex m-5 gap-4'>
-        <Card title="Twitter" link='https://x.com/akramcodez/status/2127662733067768102' type='twitter'/>
-        <Card title="Youtube" link='https://youtu.be/oGdw_6aPgdA' type='youtube'/>
+        {/* {JSON.stringify(contents)} */}
+        {contents.map(({type, link, title}) => <Card 
+          type={type} 
+          link={link} 
+          title={title} 
+        />)}
       </div>
     </div>   
     </>

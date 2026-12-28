@@ -10,8 +10,8 @@ enum ContentType {
 }
 
 export function CreateContentModel({open, onClose}) {
-    const titleRef = useRef<HTMLInputElement>();
-    const linkRef = useRef<HTMLInputElement>();
+    const titleRef = useRef<HTMLInputElement>(null);
+    const linkRef = useRef<HTMLInputElement>(null);
     const [type, setType] = useState(ContentType.YouTube);
 
     async function addContent() {
